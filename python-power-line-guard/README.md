@@ -14,6 +14,6 @@ docker tag python-power-line-guard:1.0.0 "$image"
 docker push "$image"
 ```
 
-自动构建时将上下文设为 `python-power-line-guard`，使用其中的 Dockerfile。默认基础镜像为 `python:3.12-slim`，内网构建可添加 `--build-arg PYTHON_BASE=mirror.yunzhi.local:5000/library/python:3.12-slim`。可通过 `docker build --build-arg` 设置 `PIP_INDEX_URL`、`PIP_TIMEOUT` 和 `PIP_RETRIES`，默认超时 120 秒、重试 5 次。构建时执行 pip 依赖检查和模块导入测试。
+自动构建时将上下文设为 `python-power-line-guard`，使用其中的 Dockerfile。默认基础镜像为 `python:3.12-slim`，APT 使用基础镜像默认源，pip 使用默认 PyPI 源。可通过 `docker build --build-arg` 设置 `PIP_TIMEOUT` 和 `PIP_RETRIES`，默认超时 120 秒、重试 5 次。构建时执行 pip 依赖检查和模块导入测试。
 
 本目录的 requirements.txt 汇总三个服务的 Linux 依赖。服务依赖变化时同步更新此文件，构建新版本并更新部署变量。仅修改业务代码、台账或权重时，直接发布项目 tag 即可。启动命令和挂载目录见 power-line-guard 仓库的 `cd/docker-compose.yml`。
